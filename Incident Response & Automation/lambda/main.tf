@@ -45,12 +45,6 @@ resource "aws_iam_policy" "remediation_permissions" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid      = "FixIAM"
-        Effect   = "Allow"
-        Action   = ["iam:ListAccessKeys", "iam:DeleteAccessKey"]
-        Resource = "*"
-      },
-      {
         Sid      = "FixSecurityGroups"
         Effect   = "Allow"
         Action   = ["ec2:DescribeSecurityGroups", "ec2:RevokeSecurityGroupIngress"]

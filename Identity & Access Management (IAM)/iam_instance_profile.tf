@@ -9,6 +9,6 @@ resource "aws_iam_instance_profile" "ec2_profile" {
 
   tags = {
     RoleType = "Service"
-    Project  = "SoulCanvas"
+    Project  = "SecurityLab"
   }
 }

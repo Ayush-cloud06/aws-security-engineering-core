@@ -1,4 +1,6 @@
-**aws-security-engineering-core**
+# AWS security engineering: learning lab (Jan–Mar 2026)
+
+> **Archived.** This was my first structured pass through AWS security services in Terraform. It is superseded by [cloud-platform-control-plane](https://github.com/Ayush-cloud06/cloud-platform-control-plane), which is tested in CI, uses roles instead of IAM users, and maps each control to CIS, ISO 27001 and NIST CSF. Nothing here was hardened for production; read it as a learning record. Some folders are unfinished: `network-foundation`, for example, references route tables that were never written, so it does not pass `terraform validate`.
 
 Modular Terraform Infrastructure-as-Code (IaC) focused on building and understanding real-world AWS security architecture.
 
@@ -45,7 +47,7 @@ This repo exists to:
                      │ Governance    │
                      │ Compliance    │
                      └───────────────┘
-                     ```
+```
 
 This repository is intentionally:
 
@@ -96,3 +98,6 @@ the place where security architecture is learned, built, and reasoned about.
 
 Think of it as the skeleton of a cloud security platform.
 
+---
+
+Built by [Ayush Kumar Yadav](https://github.com/Ayush-cloud06) ([ayushcloud.dev](https://www.ayushcloud.dev/)). Licensed under [Apache 2.0](LICENSE).
