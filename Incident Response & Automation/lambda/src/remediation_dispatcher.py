@@ -2,7 +2,7 @@ import logging
 import json
 import os
 import boto3
-from actions import root_key_fix, s3_public_fix, sg_ssh_fix
+from actions import root_key_alert, s3_public_fix, sg_ssh_fix
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
@@ -29,19 +29,19 @@ def lambda_handler(event, context):
     # 1. Root Key Detection (CloudTrail via EventBridge)
     if source == "aws.iam" and detail.get("eventName") == "CreateAccessKey":
         if detail.get("userIdentity", {}).get("type") == "Root":
-            result_msg = fix_root.execute(event)
-            alert("🚨 Security Auto-Fix: Root Key", result_msg)
+            result_msg = root_key_alert.execute(event)
+            alert("🚨 Security Alert: Root Key Created", result_msg)
 
     # 2. Open SSH Detection (AWS Config)
     elif source == "aws.config" and "restricted-ssh" in str(detail.get("configRuleName", "")):
         if detail.get("newEvaluationResult", {}).get("complianceType") == "NON_COMPLIANT":
-            result_msg = fix_sg.execute(event)
+            result_msg = sg_ssh_fix.execute(event)
             alert("🚨 Security Auto-Fix: Security Group", result_msg)
 
     # 3. Public S3 Detection (AWS Config)
     elif source == "aws.config" and "s3-bucket-public-read" in str(detail.get("configRuleName", "")):
         if detail.get("newEvaluationResult", {}).get("complianceType") == "NON_COMPLIANT":
-            result_msg = fix_s3.execute(event)
+            result_msg = s3_public_fix.execute(event)
             alert("🚨 Security Auto-Fix: S3 Bucket", result_msg)
 
     logger.info(f"🏁 Dispatch Complete: {result_msg}")

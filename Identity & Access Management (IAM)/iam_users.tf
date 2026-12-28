@@ -2,12 +2,12 @@
 
 # A standard admin-level user for the simulation
 resource "aws_iam_user" "admin_user" {
-  name = "ayush-admin"
+  name = "example-admin"
   path = "/system/" # Organizing users under a path i
 
   tags = {
     JobRole = "SecurityEngineer"
-    Project = "SoulCanvas"
+    Project = "SecurityLab"
   }
 }
 

@@ -1,0 +1,13 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfplan
+
+# Python
+__pycache__/
+*.pyc
+
+# Built by archive_file
+**/lambda/package/

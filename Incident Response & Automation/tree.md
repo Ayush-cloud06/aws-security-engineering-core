@@ -8,11 +8,10 @@ Incident Response & Automation/
 │
 ├── lambda/                      # Stateless automated remediation
 │   ├── main.tf                  # Lambda infrastructure and IAM execution roles
-│   ├── package/                 # Pre-compiled zip archives for deployment
 │   └── src/                     # Python source code
 │       ├── remediation_dispatcher.py # Central router for triggering specific fixes
 │       └── actions/
-│           ├── root_key_fix.py
+│           ├── root_key_alert.py
 │           ├── s3_public_fix.py
 │           └── sg_ssh_fix.py
 │
